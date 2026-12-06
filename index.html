@@ -215,6 +215,55 @@ aside{position:sticky;top:16px}
 .star:disabled{cursor:default;opacity:.6}
 .bd.st{color:var(--warn)}
 .favbtn:disabled{opacity:.5;cursor:default}
+/* 1단계 UI: 툴바·칩·카드 별·토스트 */
+.how{margin:-6px 0 14px;font-size:12.5px;color:var(--muted)}
+.how summary{cursor:pointer;width:max-content;color:var(--muted)}
+.how summary:hover{color:var(--ink)}
+.how p{margin:6px 0 0;max-width:70ch}
+.tbar{display:grid;gap:10px;margin:0 0 10px}
+.tline{display:flex;gap:8px;align-items:center}
+.srch{position:relative;flex:1;min-width:0}
+.srch input[type=search]{width:100%;font-size:15px;padding:10px 12px 10px 36px;border-radius:8px}
+.srch::before{content:"";position:absolute;left:12px;top:50%;width:13px;height:13px;margin-top:-8px;border:2px solid var(--muted);border-radius:50%}
+.srch::after{content:"";position:absolute;left:24px;top:50%;width:6px;height:2px;margin-top:5px;background:var(--muted);transform:rotate(45deg)}
+.sortsel{font-size:14px;padding:10px 8px;border-radius:8px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;user-select:none}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chip:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.fav:has(input:checked){background:var(--warn);border-color:var(--warn);color:#fff}
+.tmeta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.tmeta b{color:var(--ink);font-weight:600}
+.tmeta button{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.calcset{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12.5px;color:var(--muted)}
+.calcset .chk{padding:0}
+.halls{max-height:min(620px,72vh)}
+.halls .hrow{position:relative}
+.halls .hmain{padding-right:56px}
+.fstar{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;align-content:center;gap:0;font:inherit;font-size:21px;line-height:1;background:none;border:0;border-radius:8px;color:var(--muted);cursor:pointer}
+.fstar small{font-size:10.5px;font-weight:600;margin-top:1px}
+.fstar:hover{background:var(--chip);color:var(--warn)}
+.fstar[aria-pressed="true"]{color:var(--warn)}
+.fstar:disabled{opacity:.45;cursor:default}
+.fstar.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.35)}}
+.favsum{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 10px}
+.favsum>summary{list-style:none;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:10px 12px;cursor:pointer;font-size:13.5px}
+.favsum>summary::-webkit-details-marker{display:none}
+.favsum>summary b{color:var(--warn)}
+.favsum>summary .s{color:var(--muted);font-size:12.5px}
+.favsum>summary .more{margin-left:auto;font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.favsum[open]>summary{border-bottom:1px solid var(--line)}
+.favsum .favwrap{border:0;margin:0;border-radius:0}
+.favsum .go{display:flex;justify-content:flex-end;padding:8px 12px}
+.favsum .go button,.favhint button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+.favhint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:30;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 12px 10px 18px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{font:inherit;font-size:13px;font-weight:600;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.tabs .cnt.bump{animation:pop .4s ease}
+.rfav{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+.rfav:hover{background:var(--warn);border-color:var(--warn);color:#fff}
 footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
@@ -223,8 +272,37 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
   .mini b{font-size:18px;font-variant-numeric:tabular-nums}
   .mini a{color:var(--paper)}
 }
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toast{bottom:72px}
+}
 @media (max-width:560px){
   .wrap{padding:20px 16px 96px}
+  input[type=number],input[type=search],input[type=text],select{font-size:16px}
+  .row{gap:10px 12px}
+  .ctl{min-width:0;max-width:100%}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;white-space:nowrap;padding:9px 13px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .seg{flex:none;overflow:visible}
+  .chip{padding:8px 13px}
+  .sortsel{max-width:42%;font-size:14px}
+  .halls .hmain{grid-template-columns:20px minmax(0,1fr);padding-right:52px}
+  .halls .hmain .v{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .halls .hlinks{padding-left:42px}
+  .halls details{padding-left:16px}
+  .favt{min-width:0}
+  .favt thead{display:none}
+  .favt tr{display:flex;flex-wrap:wrap;gap:2px 14px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .favt tr:last-child{border-bottom:0}
+  .favt td{border:0;padding:0}
+  .favt td:first-child{flex-basis:100%}
+  .favt td:nth-child(2){display:none}
+  .favt td.act{margin-left:auto}
+  .receipt .total{font-size:34px}
+  .mini{padding-left:16px;padding-right:16px}
   .etc .it{grid-template-columns:22px 1fr 96px}
 }
 </style>
@@ -254,15 +332,23 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 
   <section class="step" aria-labelledby="s2">
     <h2 id="s2">웨딩홀</h2>
-    <p class="lead">하객 수가 들어가는 홀만 보여요. 금액 = MAX(하객 수, 최소 보증) × 1인 식대 + 대관·연출·꽃. 홀마다 '식대·대관료 상세 · 내 상담 견적'을 누르면 비용 항목과 견적 입력칸이 펼쳐지고, 견적을 넣은 홀은 그 금액(인원 차이는 식대로 보정)으로 계산돼요. '홀 사진 보기'를 누르면 새 탭에서 실제 웨딩 사진을 볼 수 있어요. 음주류는 대부분 당일 소모량 정산이라 따로 적어주세요.</p>
-    <div class="row">
-      <div class="ctl"><span>등급</span><div class="seg" id="grade"></div></div>
-      <div class="ctl"><span>지역</span><div class="seg" id="region"></div></div>
-      <div class="ctl"><span>식대 기준</span><div class="seg" id="feeMode"></div></div>
-      <div class="ctl"><span>호텔 검색</span><input type="search" id="q" placeholder="예: 하얏트"></div>
-      <label class="chk"><input type="checkbox" id="useQuote"> 상담 견적 우선 사용</label>
-      <label class="chk"><input type="checkbox" id="quoteOnly"> 견적 받은 홀만</label>
-      <label class="chk"><input type="checkbox" id="favOnly"> 즐겨찾기만</label>
+    <p class="lead">하객 수가 들어가는 홀만 보여요. ☆를 누르면 모두가 함께 보는 즐겨찾기에 담겨요.</p>
+    <details class="how"><summary>ⓘ 계산 방식</summary><p>금액 = MAX(하객 수, 최소 보증) × 1인 식대 + 대관·연출·꽃. 홀마다 '식대·대관료 상세 · 내 상담 견적'을 누르면 비용 항목과 견적 입력칸이 펼쳐지고, 견적을 넣은 홀은 그 금액(인원 차이는 식대로 보정)으로 계산돼요. '홀 사진 보기'를 누르면 새 탭에서 실제 웨딩 사진을 볼 수 있어요. 음주류는 대부분 당일 소모량 정산이라 따로 적어주세요.</p></details>
+    <div class="tbar">
+      <div class="tline">
+        <div class="srch"><input type="search" id="q" placeholder="호텔·홀·지역 검색" aria-label="웨딩홀 검색"></div>
+        <select id="hallSort" class="sortsel" aria-label="웨딩홀 정렬">
+          <option value="tot">예상액 낮은 순</option><option value="totd">예상액 높은 순</option><option value="fee">1인 식대 낮은 순</option>
+          <option value="cap">수용 인원 많은 순</option><option value="star">★ 많은 순</option><option value="name">이름 순</option></select>
+      </div>
+      <div class="chips">
+        <label class="chip fav"><input type="checkbox" id="favOnly">★ 즐겨찾기</label>
+        <label class="chip"><input type="checkbox" id="quoteOnly">견적 받은 홀</label>
+        <div class="seg" id="grade" aria-label="등급"></div>
+        <div class="seg" id="region" aria-label="지역"></div>
+      </div>
+      <div class="calcset"><span>계산 기준</span><div class="seg" id="feeMode"></div><label class="chk"><input type="checkbox" id="useQuote"> 상담 견적 우선 사용</label></div>
+      <div class="tmeta" id="hmeta" aria-live="polite"></div>
     </div>
     <div id="favBox"></div>
     <div class="halls" id="halls" role="radiogroup" aria-label="웨딩홀 선택"></div>
@@ -274,18 +360,25 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 
   <section class="step" aria-labelledby="s3">
     <h2 id="s3">스드메</h2>
-    <p class="lead">카드를 펼치면 어떤 곳인지(구성·위치·특징·옵션)와 비용 구성이 보이고, '비교에 담기'로 나란히 비교할 수 있어요. 업체별 조사 예상액은 기본가에 원본·수정본, 헬퍼비, 피팅비 같은 필수 추가금을 더한 값이에요. 드레스 헬퍼·피팅비를 모르는 곳은 참가격 서울 중간값(촬영 25만·본식 25만·피팅 6만)을 넣었어요.</p>
+    <p class="lead">'자세히'로 구성과 비용을 보고, '비교에 담기'로 나란히 비교해요. ☆로 즐겨찾기에 담을 수 있어요.</p>
+    <details class="how"><summary>ⓘ 예상액 계산 방식</summary><p>업체별 조사 예상액은 기본가에 원본·수정본, 헬퍼비, 피팅비 같은 필수 추가금을 더한 값이에요. 드레스 헬퍼·피팅비를 모르는 곳은 참가격 서울 중간값(촬영 25만·본식 25만·피팅 6만)을 넣었어요.</p></details>
     <div class="row"><div class="seg" id="sdmMode"></div></div>
     <div class="picked" id="picked" aria-live="polite"></div>
-    <div class="row">
-      <div class="ctl" id="tabWrap"><span>분야</span><div class="seg" id="sdmTab"></div></div>
-      <div class="ctl"><span>지역</span><div class="seg" id="sdmRegion"></div></div>
-      <div class="ctl"><span>정렬</span><select id="sdmSort"><option value="asc">예상액 낮은 순</option><option value="desc">예상액 높은 순</option><option value="name">이름 순</option></select></div>
-      <div class="ctl" id="gradeWrap"><span>메이크업 직급</span><div class="seg" id="grade2"></div></div>
-      <label class="chk"><input type="checkbox" id="priceOnly"> 가격 공개된 곳만</label>
+    <div class="row" id="tabWrap"><div class="seg" id="sdmTab" aria-label="분야"></div></div>
+    <div class="tbar">
+      <div class="tline">
+        <div class="srch"><input type="search" id="sq" placeholder="업체 이름·지역 검색" aria-label="스드메 검색"></div>
+        <select id="sdmSort" class="sortsel" aria-label="스드메 정렬"><option value="asc">예상액 낮은 순</option><option value="desc">예상액 높은 순</option><option value="star">★ 많은 순</option><option value="name">이름 순</option></select>
+      </div>
+      <div class="chips">
+        <label class="chip fav"><input type="checkbox" id="sdmFav">★ 즐겨찾기</label>
+        <label class="chip"><input type="checkbox" id="priceOnly">가격 공개된 곳</label>
+        <div class="seg" id="sdmRegion" aria-label="지역"></div>
+      </div>
+      <div class="calcset" id="gradeWrap"><span>메이크업 직급</span><div class="seg" id="grade2"></div></div>
     </div>
     <div id="cmpBox"></div>
-    <p class="note" id="vcount" style="margin:0 0 6px"></p>
+    <div class="tmeta" id="vcount" style="margin:0 0 8px" aria-live="polite"></div>
     <div class="halls vlist" id="vlist" role="radiogroup" aria-label="스드메 업체 선택"></div>
     <div id="pack" class="row" style="margin-top:12px" hidden>
       <div class="ctl"><span>패키지 추가금(만원)</span><input type="number" id="packExtra" step="5" min="0"></div>
@@ -316,7 +409,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 
 <aside aria-label="견적서">
   <div class="receipt" id="receipt">
-    <button type="button" class="rfav" id="rfav" title="지금 견적을 공유 즐겨찾기에 저장">☆ 즐겨찾기 추가</button>
+    <button type="button" class="rfav" id="rfav" title="지금 견적을 공유 즐겨찾기에 예산안으로 저장">☆ 예산안 저장</button>
     <div class="cap" id="capN"></div>
     <div class="total" id="total"></div>
     <div class="vs" id="vs"></div>
@@ -351,6 +444,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
   자료: 웨딩홀은 수도권_5성급_4성급_호텔_웨딩_홀별비교_v7.xlsx(상담 견적 반영), 스드메는 서울경기_스드메_비교_v3.xlsx(2026년 12월 기준). 그 밖의 비용 기본값은 한국소비자원 참가격 서울 중간가(2026.10)와 공개 자료의 가격대 중간값이에요. 모든 금액은 예상치이니 계약 전 업체 서면 견적으로 확인하세요.
 </footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastGo">보기</button></div>
 <div class="mini" aria-hidden="true"><span>예상 총액</span><b id="miniTotal"></b><a href="#receipt">견적서 보기</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -394,7 +488,18 @@ const man=v=>Math.round(v/10000).toLocaleString("ko-KR");
 const has=x=>x!==null&&x!==undefined&&x!=="";
 const won=v=>v==null?"—":Math.round(v).toLocaleString("ko-KR")+"원";
 const OPEN=new Set();
-let TOTAL=0, LINES=[], VIEW="calc", FVWHO="all", FVMODE="cmp", FVCAT="S";
+const norm=s=>String(s??"").toLowerCase().replace(/\s+/g,"");
+const HSORT={tot:(a,b)=>(a.c.eff??1e12)-(b.c.eff??1e12), totd:(a,b)=>(b.c.eff??-1)-(a.c.eff??-1),
+  fee:(a,b)=>(a.h.fmin??1e9)-(b.h.fmin??1e9), cap:(a,b)=>(b.h.cap??0)-(a.h.cap??0),
+  star:(a,b)=>(FAV.stars.get(hk(b.h))||0)-(FAV.stars.get(hk(a.h))||0)||(a.c.eff??1e12)-(b.c.eff??1e12),
+  name:(a,b)=>a.h.h.localeCompare(b.h.h,"ko")||a.h.hall.localeCompare(b.h.hall,"ko")};
+function resetHallFilters(){ Object.assign(S,{q:"",favOnly:false,quoteOnly:false,grade:"전체",region:"전체"}); render(false); }
+function hallMeta(n,fit){
+  const on=S.q||S.favOnly||S.quoteOnly||S.grade!=="전체"||S.region!=="전체";
+  $("hmeta").innerHTML=`<span>하객 ${S.n}명이 들어가는 홀 ${fit}곳${on?` 중 <b>${n}곳</b>`:""}</span>${on?'<button type="button" id="hReset">필터 초기화</button>':""}`;
+  if(on) $("hReset").onclick=resetHallFilters;
+}
+let FAVOPEN=false, TOTAL=0, LINES=[], VIEW="calc", FVWHO="all", FVMODE="cmp", FVCAT="S";
 
 /* ---------- 계산 ---------- */
 function hallCalc(h,n){
@@ -436,15 +541,16 @@ function seg(id,opts,key,after){
 }
 function renderHalls(){
   const el=$("halls");
-  const rows=HALLS.map((h,i)=>({h,i,c:hallEff(h,S.n)}))
-    .filter(({h,c})=>c.ok && (S.grade==="전체"||h.g===S.grade) && (S.region==="전체"||h.rg===S.region)
-      && (!S.q || (h.h+h.hall).toLowerCase().includes(S.q.toLowerCase())) && (!S.quoteOnly || (c.q&&c.q.items&&c.q.items.length)) && (!S.favOnly || (S.favs||[]).includes(qkey(h))))
-    .sort((a,b)=>(a.c.eff??1e12)-(b.c.eff??1e12));
-  if(!rows.length){ el.innerHTML=`<p style="padding:14px;margin:0;color:var(--muted)">${S.favOnly?"즐겨찾기한 홀 중 조건에 맞는 곳이 없어요.":"조건에 맞는 홀이 없어요. 필터를 풀거나 하객 수를 바꿔보세요."}</p>`; return; }
+  const all=HALLS.map((h,i)=>({h,i,c:hallEff(h,S.n)})).filter(({c})=>c.ok), qq=norm(S.q);
+  const rows=all
+    .filter(({h,c})=>(S.grade==="전체"||h.g===S.grade) && (S.region==="전체"||h.rg===S.region)
+      && (!qq || norm(h.h+h.hall+h.rg+(h.gu||"")).includes(qq)) && (!S.quoteOnly || (c.q&&c.q.items&&c.q.items.length)) && (!S.favOnly || (S.favs||[]).includes(qkey(h))))
+    .sort(HSORT[S.hallSort]||HSORT.tot);
+  hallMeta(rows.length,all.length); $("hallSort").value=S.hallSort||"tot";
+  if(!rows.length){ el.innerHTML=`<p style="padding:14px;margin:0;color:var(--muted)">${S.favOnly?"즐겨찾기한 홀 중 조건에 맞는 곳이 없어요.":"조건에 맞는 홀이 없어요. 필터를 풀거나 하객 수를 바꿔보세요."}</p>`; renderFav(); return; }
   el.innerHTML=rows.map(({h,i,c})=>{
     const b=[`<span class="bd">${esc(h.g)}</span>`,`<span class="bd">${esc(h.rg)} ${esc(h.gu||"")}</span>`];
     const sc=FAV.stars.get(hk(h))||0, mine=FAV.mine.has(hk(h));
-    if(sc) b.unshift(`<span class="bd st">★ ${sc}</span>`);
     if(c.fit==="서브홀 필요") b.push('<span class="bd w">서브홀 필요</span>');
     if(c.fit==="분리 연회장") b.push('<span class="bd">분리예식</span>');
     if(c.guarApplied) b.push(`<span class="bd w">보증 ${h.guar}명</span>`);
@@ -454,10 +560,10 @@ function renderHalls(){
     const mealMin=h.fmin!=null?c.pay*h.fmin:null, mealMax=h.fmax!=null?c.pay*h.fmax:null;
     const tMin=h.fmin!=null?mealMin+h.extra:null, tMax=h.fmax!=null?mealMax+h.extra:null;
     const fact=(k,v)=>has(v)?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:"";
-    return `<div class="hrow"><label class="hmain"><input type="radio" name="hall" value="${i}" ${S.hall===i?"checked":""}>
+    return `<div class="hrow"><button type="button" class="fstar favbtn" data-k="${esc(qkey(h))}" aria-pressed="${mine}" aria-label="${mine?"즐겨찾기 해제":"즐겨찾기 추가"}" title="${mine?"즐겨찾기 해제":"즐겨찾기 추가"}" ${FAV.uid?"":"disabled"}>${mine?"★":"☆"}${sc?`<small>${sc}</small>`:""}</button><label class="hmain"><input type="radio" name="hall" value="${i}" ${S.hall===i?"checked":""}>
       <span><span class="h">${esc(h.h)}</span> <span class="s">${esc(h.hall)}</span><br>${b.join("")}</span>
       <span class="v">${c.eff!=null?man(c.eff)+"만":"식대 문의"}<small>${c.src==="quote"?`${c.pay}명 기준 · 내 견적 ${esc(c.it.t||"")}${c.adj?` (견적 ${Math.max(+c.it.n||S.n,h.guar||0)}명 기준에서 ${c.adj>0?"+":"−"}${man(Math.abs(c.adj))}만 보정)`:""}`:`${c.pay}명 기준${c.guarApplied?"(최소 보증)":""} · ${S.feeMode} 식대`}</small></span></label>
-      <div class="hlinks"><button type="button" class="favbtn" data-k="${esc(qkey(h))}" aria-pressed="${mine}" ${FAV.uid?"":"disabled"}>${mine?"★ 즐겨찾기됨":"☆ 즐겨찾기"}${sc?" · "+sc+"명":""}</button><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(h.h+' '+h.hall+' 웨딩')}" target="_blank" rel="noopener">홀 사진 보기(네이버 이미지)</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(h.h+' '+h.hall+' wedding')}" target="_blank" rel="noopener">구글 이미지</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(h.h.replace(/\(.*?\)/g,'').replace(/\s/g,'')+'웨딩')}" target="_blank" rel="noopener">인스타그램 후기</a></div>
+      <div class="hlinks"><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(h.h+' '+h.hall+' 웨딩')}" target="_blank" rel="noopener">홀 사진(네이버)</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(h.h+' '+h.hall+' wedding')}" target="_blank" rel="noopener">구글 이미지</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(h.h.replace(/\(.*?\)/g,'').replace(/\s/g,'')+'웨딩')}" target="_blank" rel="noopener">인스타 후기</a></div>
       <details data-i="${i}" ${OPEN.has(i)?"open":""}><summary>식대·대관료 상세 · 내 상담 견적</summary>
         ${quoteBox(h,i,c)}
         <table class="cost"><thead><tr><th></th><td style="color:var(--muted)">최저 식대 기준</td><td style="color:var(--muted)">최고 식대 기준</td></tr></thead><tbody>
@@ -501,12 +607,13 @@ function otherTotal(){
 }
 function renderFav(){
   const box=$("favBox"), favs=(S.favs||[]);
-  if(!favs.length){ box.innerHTML='<p class="note" style="margin:0 0 10px">홀 이름 아래 ☆ 즐겨찾기를 누르면 여기에 모여서 예상 총액을 나란히 비교할 수 있어요.</p>'; return; }
+  if(!favs.length){ box.innerHTML='<p class="favhint">카드 오른쪽 위 ☆를 누르면 여기 모여서 전체 예상 총액을 나란히 비교할 수 있어요.</p>'; return; }
   const other=otherTotal();
   const rows=favs.map(k=>{const i=HALLS.findIndex(h=>qkey(h)===k); if(i<0) return null; const h=HALLS[i], c=hallEff(h,S.n); return {k,i,h,c,tot:c.ok&&c.eff!=null?c.eff+other:null};}).filter(Boolean)
     .sort((a,b)=>(a.tot??1e13)-(b.tot??1e13));
   const B=(+S.budget||0)*10000;
-  box.innerHTML=`<div class="favwrap"><div class="favcap"><b>즐겨찾기 ${rows.length}곳</b><span>모두가 ★한 홀</span><span>하객 ${S.n}명 기준 · 전체 예상 총액은 지금 고른 스드메·그 밖의 비용·음주류(${man(other)}만)를 더한 금액</span></div>
+  const best=rows.find(r=>r.tot!=null);
+  box.innerHTML=`<details class="favsum" ${FAVOPEN?"open":""}><summary><b>★ 즐겨찾기 ${rows.length}곳</b>${best?`<span>전체 예상 최저 <b style="color:var(--ink)">${man(best.tot)}만</b></span><span class="s">${esc(best.h.h)}</span>`:""}<span class="more">${FAVOPEN?"접기":"펼쳐서 비교"}</span></summary><div class="favwrap"><div class="favcap"><span>모두가 ★한 홀</span><span>하객 ${S.n}명 기준 · 전체 예상 총액은 지금 고른 스드메·그 밖의 비용·음주류(${man(other)}만)를 더한 금액</span></div>
   <div style="overflow-x:auto"><table class="favt"><thead><tr><th>호텔 · 홀</th><th>계산 인원</th><th>웨딩홀</th><th>전체 예상 총액</th><th>예산 대비</th><th></th></tr></thead><tbody>
   ${rows.map(({k,i,h,c,tot})=>`<tr class="${S.hall===i?"cur":""}"><td><b>${esc(h.h)}</b><br><span class="s">${esc(h.hall)}</span></td>
     <td>${c.ok?`${c.pay}명${c.guarApplied?"<small>최소 보증</small>":""}`:`<span class="na">${S.n}명 수용 불가</span>`}</td>
@@ -514,7 +621,9 @@ function renderFav(){
     <td class="tot">${tot!=null?`${man(tot)}만<small>${c.pay===S.n?`${S.n}명 기준`:`하객 ${S.n}명 · 식대 ${c.pay}명 기준`}</small>`:"—"}</td>
     <td>${tot!=null&&B?(tot>B?`<span class="ov">${man(tot-B)}만 초과</span>`:`<span class="okk">${man(B-tot)}만 여유</span>`):"—"}</td>
     <td class="act"><button type="button" data-pick="${i}" ${!c.ok?"disabled":""}>${S.hall===i?"선택됨":"선택"}</button>${FAV.mine.has(k)?`<button type="button" data-unfav="${esc(k)}">빼기</button>`:""}</td></tr>`).join("")}
-  </tbody></table></div></div>`;
+  </tbody></table></div><div class="go"><button type="button" id="favGo">즐겨찾기 탭에서 자세히 비교 →</button></div></div></details>`;
+  const ds=box.querySelector("details"); ds.ontoggle=()=>{FAVOPEN=ds.open; ds.querySelector(".more").textContent=ds.open?"접기":"펼쳐서 비교";};
+  $("favGo").onclick=()=>{ showView("fav"); window.scrollTo({top:0}); };
   box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{S.hall=+b.dataset.pick; render(false);});
   box.querySelectorAll("[data-unfav]").forEach(b=>b.onclick=()=>toggleFav(b.dataset.unfav));
 }
@@ -596,22 +705,26 @@ function renderSdm(){
   $("sdmSort").value=S.sdmSort||"asc"; $("priceOnly").checked=!!S.priceOnly;
   renderPicked(); renderCmp(t);
   let rows=c.list().map((x,i)=>({x,i,e:c.est(x)}))
-    .filter(({x,e})=>(!S.priceOnly||e!=null)&&(S.sdmRegion==="전체"||!S.sdmRegion||String(x.rg||"").includes(S.sdmRegion)));
-  const so=S.sdmSort||"asc";
-  rows.sort((a,b)=>so==="name"?String(a.x.n).localeCompare(String(b.x.n),"ko"):((a.e??1e12)-(b.e??1e12))*(so==="desc"&&a.e!=null&&b.e!=null?-1:1));
-  $("vcount").textContent=`${c.label} ${rows.length}곳 · 카드의 '자세히'를 누르면 어떤 곳인지와 비용 구성이 펼쳐져요. '비교에 담기'로 최대 4곳을 나란히 볼 수 있어요.`;
+    .filter(({x,e})=>(!S.priceOnly||e!=null)&&(S.sdmRegion==="전체"||!S.sdmRegion||String(x.rg||"").includes(S.sdmRegion))
+      &&(!norm(S.sq)||norm([x.n,x.rg,x.loc].join("")).includes(norm(S.sq)))&&(!S.sdmFav||FAV.stars.get(sdmKey(t,x))>0));
+  const so=S.sdmSort||"asc", nst=x=>FAV.stars.get(sdmKey(t,x))||0;
+  rows.sort((a,b)=>so==="name"?String(a.x.n).localeCompare(String(b.x.n),"ko"):so==="star"?nst(b.x)-nst(a.x)||(a.e??1e12)-(b.e??1e12):((a.e??1e12)-(b.e??1e12))*(so==="desc"&&a.e!=null&&b.e!=null?-1:1));
+  const on=norm(S.sq)||S.sdmFav||S.priceOnly||(S.sdmRegion&&S.sdmRegion!=="전체");
+  $("sq").value=S.sq||""; $("sdmFav").checked=!!S.sdmFav;
+  $("vcount").innerHTML=`<span>${c.label} ${c.list().length}곳${on?` 중 <b>${rows.length}곳</b>`:""}</span>${on?'<button type="button" id="sReset">필터 초기화</button>':""}`;
+  if(on) $("sReset").onclick=()=>{Object.assign(S,{sq:"",sdmFav:false,priceOnly:false,sdmRegion:"전체"}); render(false);};
   const el=$("vlist");
   if(!rows.length){ el.innerHTML='<p style="padding:14px;margin:0;color:var(--muted)">조건에 맞는 곳이 없어요. 지역이나 필터를 바꿔보세요.</p>'; return; }
   el.innerHTML=rows.map(({x,i,e})=>{
     const id=`${t}-${i}`, q=clean(x.n);
     const badges=c.badges(x).filter(Boolean).map(v=>`<span class="bd">${esc(v)}</span>`).join("");
-    const links=t==="P"?"":`<a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(q+" "+c.kw)}" target="_blank" rel="noopener">사진 보기(네이버 이미지)</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(q.replace(/\s/g,""))}" target="_blank" rel="noopener">인스타그램</a>`;
+    const links=t==="P"?"":`<a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(q+" "+c.kw)}" target="_blank" rel="noopener">사진(네이버)</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(q.replace(/\s/g,""))}" target="_blank" rel="noopener">인스타그램</a>`;
     const inCmp=(S.cmp[t]||[]).includes(i);
-    return `<div class="hrow"><label class="hmain"><input type="radio" name="v-${t}" value="${i}" ${String(S[c.key])===String(i)?"checked":""} ${e==null?"disabled":""}>
+    const k=sdmKey(t,x), m=FAV.mine.has(k), n=FAV.stars.get(k)||0;
+    return `<div class="hrow"><button type="button" class="fstar star" data-k="${esc(k)}" aria-pressed="${m}" aria-label="${m?"즐겨찾기 해제":"즐겨찾기 추가"}" title="${m?"즐겨찾기 해제":"즐겨찾기 추가"}" ${FAV.uid?"":"disabled"}>${m?"★":"☆"}${n?`<small>${n}</small>`:""}</button><label class="hmain"><input type="radio" name="v-${t}" value="${i}" ${String(S[c.key])===String(i)?"checked":""} ${e==null?"disabled":""}>
       <span><span class="h">${esc(x.n)}</span><br><span class="s">${esc(c.sub(x)||"")}</span><br>${badges}</span>
       <span class="v">${e==null?"가격 문의":man(e)+"만"}<small>${e==null?"상담 필요":"조사 예상액"}</small></span></label>
-      <div class="hlinks"><label><input type="checkbox" data-cmp="${i}" ${inCmp?"checked":""}> 비교에 담기</label>${(()=>{const k=sdmKey(t,x), m=FAV.mine.has(k), n=FAV.stars.get(k)||0;
-      return `<button type="button" class="star" data-k="${esc(k)}" aria-pressed="${m}" ${FAV.uid?"":"disabled"}>${m?"★ 즐겨찾기됨":"☆ 즐겨찾기"}${n?" · "+n+"명":""}</button>`;})()}${links}</div>
+      <div class="hlinks"><label><input type="checkbox" data-cmp="${i}" ${inCmp?"checked":""}> 비교에 담기</label>${links}</div>
       <details data-id="${id}" ${OPEN2.has(id)?"open":""}><summary>자세히</summary>
         <table class="cost"><tbody>${c.cost(x).map(r=>`<tr class="${r[2]==="sum"?"sum":""}"><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>
         <dl class="facts">${c.facts(x).filter(r=>has(r[1])).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
@@ -709,6 +822,9 @@ $("n").onchange=e=>{const v=+e.target.value; if(v>0){S.n=v; render();}};
 $("budget").onchange=e=>{S.budget=+e.target.value||0; render(false);};
 $("drink").onchange=e=>{S.drink=+e.target.value||0; render(false);};
 $("q").oninput=e=>{S.q=e.target.value; renderHalls();};
+$("sq").oninput=e=>{S.sq=e.target.value; renderSdm();};
+$("hallSort").onchange=e=>{S.hallSort=e.target.value; renderHalls();};
+$("sdmFav").onchange=e=>{S.sdmFav=e.target.checked; render(false);};
 $("buf").onchange=e=>{S.buf=Math.max(0,+e.target.value||0); render(false);};
 $("useQuote").onchange=e=>{S.useQuote=e.target.checked; render(false);};
 $("favOnly").onchange=e=>{S.favOnly=e.target.checked; render(false);};
@@ -747,9 +863,17 @@ async function favLoad(){
   FAV.scen=b.data; syncFavs();
   renderHalls(); renderSdm(); favStatus(); renderFavView();
 }
+function toast(msg,go){
+  $("toastMsg").textContent=msg; $("toastGo").hidden=!go; $("toast").classList.add("on");
+  clearTimeout(toast.t); toast.t=setTimeout(()=>$("toast").classList.remove("on"),2600);
+}
+$("toastGo").onclick=()=>{ $("toast").classList.remove("on"); showView("fav"); window.scrollTo({top:0}); };
 async function toggleStar(k){
   if(!FAV.uid) return;
   const on=FAV.mine.has(k);
+  toast(on?"즐겨찾기에서 뺐어요":"★ 즐겨찾기에 담았어요",!on);
+  if(!on){ const c=$("favCnt"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+  requestAnimationFrame(()=>document.querySelectorAll(`.fstar[data-k="${CSS.escape(k)}"]`).forEach(b=>b.classList.add("pop")));
   on?FAV.mine.delete(k):FAV.mine.add(k);
   FAV.stars.set(k,Math.max(0,(FAV.stars.get(k)||0)+(on?-1:1))); syncFavs(); renderHalls(); renderSdm(); renderFavView();
   const r=on?await FAV.sb.from("hall_stars").delete().eq("hall_key",k).eq("user_id",FAV.uid)
@@ -766,7 +890,7 @@ function loadScen(id){
   const {hallKey,total,lines,favs,...st}=s.state;
   Object.assign(S,st);
   const i=hallKey?HALLS.findIndex(h=>hk(h)===hallKey):-1; S.hall=i>=0?i:null;
-  S.q=""; S.favOnly=false; S.grade="전체"; S.region="전체";
+  S.q=""; S.sq=""; S.favOnly=false; S.sdmFav=false; S.grade="전체"; S.region="전체";
   showView("calc"); render(); $("receipt").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function sdmNames(st){
@@ -780,7 +904,7 @@ function scenLabel(st){
 }
 async function saveScen(){
   if(!FAV.uid) return;
-  const {q,favOnly,favs,hall,quotes,...st}=S; const h=hall!=null?HALLS[hall]:null;
+  const {q,sq,favOnly,sdmFav,hallSort,favs,hall,quotes,...st}=S; const h=hall!=null?HALLS[hall]:null;
   const state={...st, hallKey:h?hk(h):null, hallName:h?`${h.h} ${h.hall}`:null, sdm:sdmNames(S), total:TOTAL, lines:LINES};
   const L=scenLabel(state), name=`${L.title} · ${L.sdm}`.slice(0,40);
   const dup=FAV.scen.find(x=>x.user_id===FAV.uid && x.state && x.state.total===TOTAL && x.state.n===S.n && x.state.hallKey===state.hallKey && String(x.state.sdm)===String(state.sdm));
@@ -792,7 +916,7 @@ async function saveScen(){
   flashFav("★ 저장됨");
   await favLoad();
 }
-function flashFav(t){ $("rfav").textContent=t; clearTimeout(flashFav.t); flashFav.t=setTimeout(()=>$("rfav").textContent="☆ 즐겨찾기 추가",1800); }
+function flashFav(t){ $("rfav").textContent=t; clearTimeout(flashFav.t); flashFav.t=setTimeout(()=>$("rfav").textContent="☆ 예산안 저장",1800); }
 async function delScen(id){
   const s=FAV.scen.find(x=>x.id===id);
   if(!s||!confirm(`'${scenLabel(s.state||{}).title}' 예산안을 삭제할까요?`)) return;
@@ -812,7 +936,7 @@ function whoSeg(id,cur,set){
     b.setAttribute("aria-pressed",String(cur===v)); b.onclick=()=>{set(v); renderFavView();}; el.appendChild(b);});
 }
 function goHall(i){
-  Object.assign(S,{hall:i,q:"",favOnly:false,grade:"전체",region:"전체"});
+  Object.assign(S,{hall:i,q:"",favOnly:false,quoteOnly:false,grade:"전체",region:"전체"});
   showView("calc"); render(); $("receipt").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function optSeg(id,opts,cur,set){
@@ -907,7 +1031,7 @@ function renderFavView(){
       <div style="font-size:13px">하객 ${st.n??"—"}명 · 예산 ${B?man(B)+"만":"미입력"}${vs?" · "+vs:""}</div>
       <dl>${rows}</dl>
       <div class="acts"><button type="button" class="pri" data-load="${s.id}">불러오기</button>${mine?`<button type="button" class="warnb" data-del="${s.id}">삭제</button>`:""}</div></article>`;
-  }).join(""):`<p class="empty">${FVWHO==="mine"?"내가 저장한 예산안이 없어요.":"아직 저장된 예산안이 없어요."} 견적서 오른쪽 위 '☆ 즐겨찾기 추가'로 저장할 수 있어요.</p>`;
+  }).join(""):`<p class="empty">${FVWHO==="mine"?"내가 저장한 예산안이 없어요.":"아직 저장된 예산안이 없어요."} 견적서 오른쪽 위 '☆ 예산안 저장'으로 저장할 수 있어요.</p>`;
   $("fvPlans").querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>loadScen(b.dataset.load));
   $("fvPlans").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delScen(b.dataset.del));
 }
