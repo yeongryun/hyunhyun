@@ -770,8 +770,8 @@ function hallCmp(hs,starBtn){
     R(`결제 기준 인원(하객 ${S.n}명)`,x=>x.pay+"명"+(x.cc.ok?"":" · 수용 초과"),{num:1}),
     R("1인 식대",x=>x.h.fmin==null?"문의":man(x.h.fmin)+(x.h.fmax!=null&&x.h.fmax!==x.h.fmin?"~"+man(x.h.fmax):"")+"만",{num:1,best:minOf(x=>x.h.fmin)}),
     R("대관료",x=>mn(x.h.rent),{num:1}), R("연출료",x=>mn(x.h.dir),{num:1}), R("꽃장식",x=>mn(x.h.flw),{num:1}),
-    R(`예상총액(최저 식대 · 하객 ${S.n}명)`,tot(x=>x.lo,x=>x.h.fmin),{num:1,cls:"sum",best:minOf(x=>x.lo,1)}),
-    R(`예상총액(최고 식대 · 하객 ${S.n}명)`,tot(x=>x.hi,x=>x.h.fmax),{num:1,cls:"sum",best:minOf(x=>x.hi,1)}),
+    R("예상총액(최저 식대)",tot(x=>x.lo,x=>x.h.fmin),{num:1,cls:"sum",best:minOf(x=>x.lo,1)}),
+    R("예상총액(최고 식대)",tot(x=>x.hi,x=>x.h.fmax),{num:1,cls:"sum",best:minOf(x=>x.hi,1)}),
     R("예식 형태",x=>x.h.form), R("식사",x=>x.h.meal), R("음주류",x=>x.h.drink), R("주차",x=>x.h.park),
     R("서브홀",x=>[x.h.sub,x.h.subm].filter(Boolean).join(" · ")), R("미반영·확인 필요",x=>x.h.miss),
     R("홀 특징",x=>x.h.memo), R("대표전화",x=>x.h.tel)];
