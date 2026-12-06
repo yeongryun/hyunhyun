@@ -156,6 +156,18 @@ aside{position:sticky;top:16px}
 .plan .acts{margin-top:auto;display:flex;gap:8px}
 .empty{padding:16px;color:var(--muted);font-size:13.5px;margin:0}
 @media (max-width:560px){ .fvh{grid-template-columns:44px minmax(0,1fr)} .fvh .v{grid-column:2;text-align:left} }
+.fvcmp{table-layout:fixed;width:100%}
+.fvcmp col.lab{width:150px}
+.fvcmp thead th{font-size:13.5px;line-height:1.35;word-break:keep-all}
+.fvcmp td{word-break:keep-all;overflow-wrap:anywhere}
+.fvcmp td.act button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fvcmp td small.q{display:block;font-weight:400;color:var(--warn);font-size:11.5px}
+.fvcmp thead th small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.fvcmp tbody th,.fvcmp thead th:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+.fvcmp thead th:first-child{background:var(--chip)}
+.fvcmp td.best{color:var(--ok);font-weight:600}
+.fvcmp td.act{white-space:nowrap}
+.fvcmp td.act button{margin:2px 4px 2px 0}
 .receipt{position:relative}
 .receipt .cap{padding-right:120px}
 .rfav{position:absolute;top:14px;right:14px;font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
@@ -278,14 +290,20 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 
 <div class="favview" id="favView" hidden>
   <p class="note" id="favMsg" style="margin:0 0 10px" hidden></p>
+  <div class="row" style="margin:0 0 16px"><div class="ctl"><span>누구의 즐겨찾기</span><div class="seg" id="fvWho"></div></div></div>
   <section class="sec" aria-labelledby="fvH1">
     <h2 id="fvH1">즐겨찾기한 웨딩홀</h2>
-    <div class="row" style="margin:8px 0 12px"><div class="seg" id="fvWho"></div><p class="note" id="fvNote" style="margin:0"></p></div>
-    <div class="fvlist" id="fvHalls"></div>
+    <div class="row" style="margin:8px 0 12px"><div class="seg" id="fvMode"></div><p class="note" id="fvNote" style="margin:0"></p></div>
+    <div id="fvHalls"></div>
+  </section>
+  <section class="sec" aria-labelledby="fvH3">
+    <h2 id="fvH3">즐겨찾기한 스드메</h2>
+    <div class="row" style="margin:8px 0 12px"><div class="seg" id="fvCat"></div><p class="note" style="margin:0">계산기 탭 스드메 카드의 '☆ 즐겨찾기'로 추가한 곳을 분야별로 나란히 비교해요.</p></div>
+    <div id="fvSdm"></div>
   </section>
   <section class="sec" aria-labelledby="fvH2">
     <h2 id="fvH2">저장된 예산안</h2>
-    <div class="row" style="margin:8px 0 12px"><div class="seg" id="fvWho2"></div><p class="note" style="margin:0">'불러오기'를 누르면 계산기에 그 조건이 그대로 들어가요.</p></div>
+    <p class="note" style="margin:8px 0 12px">'불러오기'를 누르면 계산기에 그 조건이 그대로 들어가요.</p>
     <div class="plans" id="fvPlans"></div>
   </section>
 </div>
@@ -323,7 +341,7 @@ const man=v=>Math.round(v/10000).toLocaleString("ko-KR");
 const has=x=>x!==null&&x!==undefined&&x!=="";
 const won=v=>v==null?"—":Math.round(v).toLocaleString("ko-KR")+"원";
 const OPEN=new Set();
-let TOTAL=0, LINES=[], VIEW="calc", FVWHO="all", FVWHO2="all";
+let TOTAL=0, LINES=[], VIEW="calc", FVWHO="all", FVMODE="cmp", FVCAT="S";
 
 /* ---------- 계산 ---------- */
 function hallCalc(h,n){
@@ -466,13 +484,15 @@ function renderSdm(){
     return `<div class="hrow"><label class="hmain"><input type="radio" name="v-${t}" value="${i}" ${String(S[c.key])===String(i)?"checked":""} ${e==null?"disabled":""}>
       <span><span class="h">${esc(x.n)}</span><br><span class="s">${esc(c.sub(x)||"")}</span><br>${badges}</span>
       <span class="v">${e==null?"가격 문의":man(e)+"만"}<small>${e==null?"상담 필요":"조사 예상액"}</small></span></label>
-      <div class="hlinks"><label><input type="checkbox" data-cmp="${i}" ${inCmp?"checked":""}> 비교에 담기</label>${links}</div>
+      <div class="hlinks"><label><input type="checkbox" data-cmp="${i}" ${inCmp?"checked":""}> 비교에 담기</label>${(()=>{const k=sdmKey(t,x), m=FAV.mine.has(k), n=FAV.stars.get(k)||0;
+      return `<button type="button" class="star" data-k="${esc(k)}" aria-pressed="${m}" ${FAV.uid?"":"disabled"}>${m?"★ 즐겨찾기됨":"☆ 즐겨찾기"}${n?" · "+n+"명":""}</button>`;})()}${links}</div>
       <details data-id="${id}" ${OPEN2.has(id)?"open":""}><summary>자세히</summary>
         <table class="cost"><tbody>${c.cost(x).map(r=>`<tr class="${r[2]==="sum"?"sum":""}"><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>
         <dl class="facts">${c.facts(x).filter(r=>has(r[1])).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
       </details></div>`;
   }).join("");
   el.querySelectorAll(`input[name="v-${t}"]`).forEach(r=>r.onchange=()=>{S[c.key]=+r.value; render(false);});
+  el.querySelectorAll(".star").forEach(b=>b.onclick=()=>toggleStar(b.dataset.k));
   el.querySelectorAll("[data-cmp]").forEach(cb=>cb.onchange=()=>{const i=+cb.dataset.cmp; let a=(S.cmp[t]||[]).filter(v=>v!==i);
     if(cb.checked){a.push(i); if(a.length>4) a=a.slice(-4);} S.cmp[t]=a; render(false);});
   el.querySelectorAll("details").forEach(d=>d.ontoggle=()=>{d.open?OPEN2.add(d.dataset.id):OPEN2.delete(d.dataset.id);});
@@ -593,13 +613,13 @@ async function favLoad(){
   FAV.stars=new Map(); FAV.mine=new Set();
   a.data.forEach(r=>{ FAV.stars.set(r.hall_key,(FAV.stars.get(r.hall_key)||0)+1); if(r.user_id===FAV.uid) FAV.mine.add(r.hall_key); });
   FAV.scen=b.data;
-  renderHalls(); favStatus(); renderFavView();
+  renderHalls(); renderSdm(); favStatus(); renderFavView();
 }
 async function toggleStar(k){
   if(!FAV.uid) return;
   const on=FAV.mine.has(k);
   on?FAV.mine.delete(k):FAV.mine.add(k);
-  FAV.stars.set(k,Math.max(0,(FAV.stars.get(k)||0)+(on?-1:1))); renderHalls(); renderFavView();
+  FAV.stars.set(k,Math.max(0,(FAV.stars.get(k)||0)+(on?-1:1))); renderHalls(); renderSdm(); renderFavView();
   const r=on?await FAV.sb.from("hall_stars").delete().eq("hall_key",k).eq("user_id",FAV.uid)
             :await FAV.sb.from("hall_stars").insert({hall_key:k});
   if(r.error) favMsg("즐겨찾기를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
@@ -663,15 +683,70 @@ function goHall(i){
   Object.assign(S,{hall:i,q:"",favOnly:false,grade:"전체",region:"전체"});
   showView("calc"); render(); $("receipt").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function optSeg(id,opts,cur,set){
+  const el=$(id); el.innerHTML="";
+  opts.forEach(([v,l])=>{const b=document.createElement("button"); b.type="button"; b.textContent=l;
+    b.setAttribute("aria-pressed",String(cur===v)); b.onclick=()=>{set(v); renderFavView();}; el.appendChild(b);});
+}
+function fvTable(heads,rows,acts){
+  return `<div class="cmpwrap"><table class="cmp fvcmp" style="min-width:${150+heads.length*190}px"><colgroup><col class="lab">${heads.map(()=>"<col>").join("")}</colgroup><thead><tr><th></th>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+
+    rows.map(r=>`<tr class="${r.cls||""}"><th>${esc(r.k)}</th>${r.v.map((v,j)=>{const t=v&&typeof v==="object"?v:{t:v}; return `<td class="${r.num?"num":""}${r.best&&r.best[j]?" best":""}">${esc(has(t.t)?t.t:"—")}${t.note?`<small class="q">${esc(t.note)}</small>`:""}</td>`;}).join("")}</tr>`).join("")+
+    `<tr><th></th>${acts.map(a=>`<td class="act">${a}</td>`).join("")}</tr></tbody></table></div>`;
+}
+const mn=v=>v==null?"확인 필요":man(v)+"만";
+function hallCmp(hs,starBtn){
+  const d=hs.map(o=>{const h=o.h, pay=Math.max(S.n,h.guar||0), cc=hallCalc(h,S.n);
+    return {...o,pay,cc,lo:h.fmin!=null?pay*h.fmin+h.extra:null,hi:h.fmax!=null?pay*h.fmax+h.extra:null};});
+  d.forEach(x=>x.gap=[["대관",x.h.rent],["연출",x.h.dir],["꽃",x.h.flw]].filter(([,v])=>v==null).map(([k])=>k));
+  const minOf=(f,full)=>{const ok=x=>f(x)!=null&&(!full||!x.gap.length); const v=d.filter(ok).map(f); const m=v.length>1?Math.min(...v):null; return d.map(x=>m!=null&&ok(x)&&f(x)===m);};
+  const tot=v=>x=>({t:mn(v(x)),note:v(x)!=null&&x.gap.length?`${x.gap.join("·")} 미포함`:""});
+  const R=(k,f,o={})=>({k,v:d.map(f),...o});
+  const rows=[
+    R("등급·지역",x=>`${x.h.g} · ${x.h.rg} ${x.h.gu||""}`),
+    R("메인홀 / 서브 포함 수용",x=>`${x.h.cap??"—"}명 / ${x.h.tot??"—"}명`,{num:1}),
+    R("최소 보증",x=>x.h.guar!=null?x.h.guar+"명":"확인 필요",{num:1}),
+    R(`결제 기준 인원(하객 ${S.n}명)`,x=>x.pay+"명"+(x.cc.ok?"":" · 수용 초과"),{num:1}),
+    R("1인 식대",x=>x.h.fmin==null?"문의":man(x.h.fmin)+(x.h.fmax!=null&&x.h.fmax!==x.h.fmin?"~"+man(x.h.fmax):"")+"만",{num:1,best:minOf(x=>x.h.fmin)}),
+    R("대관료",x=>mn(x.h.rent),{num:1}), R("연출료",x=>mn(x.h.dir),{num:1}), R("꽃장식",x=>mn(x.h.flw),{num:1}),
+    R("예상총액(최저 식대)",tot(x=>x.lo),{num:1,cls:"sum",best:minOf(x=>x.lo,1)}),
+    R("예상총액(최고 식대)",tot(x=>x.hi),{num:1,cls:"sum",best:minOf(x=>x.hi,1)}),
+    R("예식 형태",x=>x.h.form), R("식사",x=>x.h.meal), R("음주류",x=>x.h.drink), R("주차",x=>x.h.park),
+    R("서브홀",x=>[x.h.sub,x.h.subm].filter(Boolean).join(" · ")), R("미반영·확인 필요",x=>x.h.miss),
+    R("홀 특징",x=>x.h.memo), R("대표전화",x=>x.h.tel)];
+  return fvTable(d.map(x=>`${esc(x.h.h)}<small>${esc(x.h.hall)} · ★ ${x.c}</small>`), rows,
+    d.map(x=>(x.cc.ok?`<button type="button" class="pri" data-go="${x.i}">이 홀로 계산</button>`:"")+starBtn(x.k)));
+}
+const sdmKey=(t,x)=>`sdm:${t}|${x.n}`;
+function renderFvSdm(starBtn){
+  const groups={}; ["S","D","K","P"].forEach(t=>groups[t]=CAT[t].list().map((x,i)=>({x,i,k:sdmKey(t,x),c:FAV.stars.get(sdmKey(t,x))||0}))
+    .filter(o=>o.c>0&&(FVWHO==="all"||FAV.mine.has(o.k))).sort((a,b)=>b.c-a.c));
+  if(!groups[FVCAT].length){ const f=["S","D","K","P"].find(t=>groups[t].length); if(f) FVCAT=f; }
+  optSeg("fvCat",["S","D","K","P"].map(t=>[t,`${CAT[t].label} ${groups[t].length}`]),FVCAT,v=>FVCAT=v);
+  const t=FVCAT, c=CAT[t], g=groups[t], el=$("fvSdm");
+  if(!g.length){ el.innerHTML=`<p class="empty">${FVWHO==="mine"?"내가":"아직"} 즐겨찾기한 ${c.label}가 없어요. 계산기 탭 스드메 카드에서 '☆ 즐겨찾기'를 눌러보세요.</p>`; return; }
+  const ests=g.map(o=>c.est(o.x)); const m=ests.filter(v=>v!=null); const mi=m.length>1?Math.min(...m):null;
+  const rows=[{k:"조사 예상액",v:ests.map(v=>v==null?"가격 문의":man(v)+"만"),num:1,cls:"sum",best:ests.map(v=>mi!=null&&v===mi)},
+    ...c.cost(g[0].x).filter(r=>r[2]!=="sum").map((r,ri)=>({k:r[0],v:g.map(o=>c.cost(o.x).filter(r=>r[2]!=="sum")[ri][1]),num:1})),
+    ...c.facts(g[0].x).map((r,ri)=>({k:r[0],v:g.map(o=>c.facts(o.x)[ri][1])}))];
+  el.innerHTML=fvTable(g.map(o=>`${esc(o.x.n)}<small>${esc([o.x.rg,`★ ${o.c}`].filter(Boolean).join(" · "))}</small>`), rows,
+    g.map(o=>(c.est(o.x)!=null?`<button type="button" class="pri" data-sdm="${o.i}">${String(S[c.key])===String(o.i)&&(t==="P")===(S.sdmMode==="패키지")?"선택됨":"이걸로 선택"}</button>`:"")+starBtn(o.k)));
+  el.querySelectorAll("[data-sdm]").forEach(b=>b.onclick=()=>{
+    if(t==="P") S.sdmMode="패키지"; else { S.sdmMode="개별"; S.sdmTab=t; }
+    S[c.key]=+b.dataset.sdm; showView("calc"); render(); $("s3").scrollIntoView({behavior:"smooth",block:"start"});});
+  el.querySelectorAll("[data-un],[data-st]").forEach(b=>b.onclick=()=>toggleStar(b.dataset.un||b.dataset.st));
+}
 function renderFavView(){
   const starred=[...FAV.stars].filter(([,c])=>c>0).length;
   $("favCnt").textContent=starred+FAV.scen.length?` ${starred+FAV.scen.length}`:"";
   if(VIEW!=="fav") return;
-  whoSeg("fvWho",FVWHO,v=>FVWHO=v); whoSeg("fvWho2",FVWHO2,v=>FVWHO2=v);
+  whoSeg("fvWho",FVWHO,v=>FVWHO=v);
+  optSeg("fvMode",[["cmp","비교표"],["list","목록"]],FVMODE,v=>FVMODE=v);
   $("fvNote").textContent=`금액은 지금 계산기의 하객 ${S.n}명 기준이에요(최소 보증 반영).`;
   const hs=HALLS.map((h,i)=>({h,i,k:hk(h),c:FAV.stars.get(hk(h))||0}))
     .filter(x=>x.c>0 && (FVWHO==="all"||FAV.mine.has(x.k))).sort((a,b)=>b.c-a.c||a.h.h.localeCompare(b.h.h));
-  $("fvHalls").innerHTML=hs.length?hs.map(({h,i,k,c})=>{
+  const starBtn=k=>FAV.mine.has(k)?`<button type="button" class="warnb" data-un="${esc(k)}">★ 해제</button>`:FAV.uid?`<button type="button" data-st="${esc(k)}">☆ 나도</button>`:"";
+  $("fvHalls").innerHTML=!hs.length?`<p class="empty">${FVWHO==="mine"?"내가 즐겨찾기한 홀이 없어요.":"아직 즐겨찾기한 홀이 없어요."} 계산기 탭의 홀 목록에서 '☆ 즐겨찾기'를 눌러보세요.</p>`
+   :FVMODE==="cmp"?hallCmp(hs,starBtn):'<div class="fvlist">'+hs.map(({h,i,k,c})=>{
     const pay=Math.max(S.n,h.guar||0), cc=hallCalc(h,S.n), mine=FAV.mine.has(k);
     const lo=h.fmin!=null?pay*h.fmin+h.extra:null, hi=h.fmax!=null?pay*h.fmax+h.extra:null;
     const f=v=>v!=null?man(v)+"만":"확인 필요";
@@ -682,11 +757,12 @@ function renderFavView(){
         <div class="cost2">1인 식대 ${h.fmin!=null?man(h.fmin)+(h.fmax!=null&&h.fmax!==h.fmin?"~"+man(h.fmax):"")+"만":"문의"} · 대관 ${f(h.rent)} · 연출 ${f(h.dir)} · 꽃 ${f(h.flw)} · 수용 ${h.cap??"—"}명${h.tel?" · "+esc(h.tel):""}</div></span>
       <span class="v">${range}<small>${pay}명 기준 예상</small></span>
       <span class="acts">${cc.ok?`<button type="button" class="pri" data-go="${i}">이 홀로 계산</button>`:""}${mine?`<button type="button" class="warnb" data-un="${esc(k)}">★ 즐겨찾기 해제</button>`:FAV.uid?`<button type="button" data-st="${esc(k)}">☆ 나도 즐겨찾기</button>`:""}</span></div>`;
-  }).join(""):`<p class="empty">${FVWHO==="mine"?"내가 즐겨찾기한 홀이 없어요.":"아직 즐겨찾기한 홀이 없어요."} 계산기 탭의 홀 목록에서 '☆ 즐겨찾기'를 눌러보세요.</p>`;
+  }).join("")+'</div>';
+  renderFvSdm(starBtn);
   $("fvHalls").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goHall(+b.dataset.go));
   $("fvHalls").querySelectorAll("[data-un],[data-st]").forEach(b=>b.onclick=()=>toggleStar(b.dataset.un||b.dataset.st));
 
-  const ps=FAV.scen.filter(s=>FVWHO2==="all"||s.user_id===FAV.uid);
+  const ps=FAV.scen.filter(s=>FVWHO==="all"||s.user_id===FAV.uid);
   $("fvPlans").innerHTML=ps.length?ps.map(s=>{
     const st=s.state||{}, d=new Date(s.created_at), mine=s.user_id===FAV.uid;
     const B=(+st.budget||0)*10000, T=st.total;
@@ -699,7 +775,7 @@ function renderFavView(){
       <div style="font-size:13px">하객 ${st.n??"—"}명 · 예산 ${B?man(B)+"만":"미입력"}${vs?" · "+vs:""}</div>
       <dl>${rows}</dl>
       <div class="acts"><button type="button" class="pri" data-load="${s.id}">불러오기</button>${mine?`<button type="button" class="warnb" data-del="${s.id}">삭제</button>`:""}</div></article>`;
-  }).join(""):`<p class="empty">${FVWHO2==="mine"?"내가 저장한 예산안이 없어요.":"아직 저장된 예산안이 없어요."} 견적서 오른쪽 위 '☆ 즐겨찾기 추가'로 저장할 수 있어요.</p>`;
+  }).join(""):`<p class="empty">${FVWHO==="mine"?"내가 저장한 예산안이 없어요.":"아직 저장된 예산안이 없어요."} 견적서 오른쪽 위 '☆ 즐겨찾기 추가'로 저장할 수 있어요.</p>`;
   $("fvPlans").querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>loadScen(b.dataset.load));
   $("fvPlans").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delScen(b.dataset.del));
 }
