@@ -264,6 +264,40 @@ aside{position:sticky;top:16px}
 .tabs .cnt.bump{animation:pop .4s ease}
 .rfav{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
 .rfav:hover{background:var(--warn);border-color:var(--warn);color:#fff}
+/* 2단계 UI: 단계 번호, 표면, 고정 탭, 하단 바 */
+:root{--r:10px;--shadow:0 1px 2px rgba(31,43,56,.04),0 6px 20px rgba(31,43,56,.06)}
+html{scroll-padding-top:64px}
+header p{font-size:14px}
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);margin-top:18px}
+aside{top:64px}
+main{counter-reset:step}
+section.step{border-top:1px solid var(--line);padding:24px 0 30px}
+main>section.step:first-child{border-top:0;padding-top:8px}
+section.step h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 6px}
+section.step h2::before{counter-increment:step;content:counter(step);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;font-weight:600}
+section.step .lead{font-size:14px;margin:0 0 10px}
+section.step .how{margin:-4px 0 14px}
+input[type=number],input[type=search],input[type=text],select{border-radius:8px}
+.seg{border-radius:8px}
+.seg button{padding:8px 13px}
+.seg button:hover:not([aria-pressed="true"]){background:var(--chip)}
+.chip:hover{border-color:var(--ink)}
+.halls{border-radius:var(--r);box-shadow:var(--shadow)}
+.halls .hrow{transition:background .15s}
+.halls .hrow:hover{background:color-mix(in srgb,var(--chip) 55%,transparent)}
+.halls .hrow:has(input:checked){background:var(--chip);box-shadow:inset 3px 0 0 var(--ok)}
+.halls .h{font-size:15.5px}
+.halls .v{font-size:16px}
+.favsum,.cmpwrap,.etc{border-radius:var(--r)}
+.receipt{border-radius:12px;box-shadow:var(--shadow)}
+.plan{box-shadow:var(--shadow)}
+.mini .ml{display:grid;line-height:1.15}
+.mini .ml small{font-size:11.5px;opacity:.75}
+.mini .mvs{font-size:12.5px;font-weight:600}
+.mini .mvs.over{color:#F3A9B8} .mini .mvs.ok{color:#A9D9BE}
+.mini a{font-size:13px;font-weight:600;background:var(--paper);color:var(--ink) !important;text-decoration:none;border-radius:999px;padding:6px 14px}
+.mini.off{transform:translateY(110%)}
+.mini{transition:transform .2s}
 footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
@@ -302,6 +336,11 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
   .favt td:nth-child(2){display:none}
   .favt td.act{margin-left:auto}
   .receipt .total{font-size:34px}
+  header h1{font-size:26px}
+  header p{font-size:13.5px}
+  .tabs button{flex:1;padding:11px 8px}
+  section.step{padding:20px 0 26px}
+  section.step h2{font-size:20px}
   .mini{padding-left:16px;padding-right:16px}
   .etc .it{grid-template-columns:22px 1fr 96px}
 }
@@ -311,7 +350,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 <div class="wrap">
 <header>
   <h1>결혼 총 비용 계산기</h1>
-  <p>웨딩홀 100곳과 스드메 업체 조사 자료를 묶었어요. 하객 수, 웨딩홀, 스드메, 그 밖의 비용을 고르면 오른쪽 견적서가 바로 바뀝니다. 금액은 공개 자료 기준 예상치예요.</p>
+  <p>웨딩홀 100곳과 스드메 업체 조사 자료를 묶었어요. 하객 수, 웨딩홀, 스드메, 그 밖의 비용을 고르면 견적서가 바로 바뀝니다. 금액은 공개 자료 기준 예상치예요.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 전환">
   <button type="button" role="tab" id="tabCalc" aria-selected="true">계산기</button>
@@ -445,7 +484,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastGo">보기</button></div>
-<div class="mini" aria-hidden="true"><span>예상 총액</span><b id="miniTotal"></b><a href="#receipt">견적서 보기</a></div>
+<div class="mini" aria-hidden="true"><span class="ml"><small>예상 총액</small><b id="miniTotal"></b></span><span class="mvs" id="miniVs"></span><a href="#receipt">견적서</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -817,6 +856,8 @@ function render(full=true){
   if(full){ renderHalls(); renderSdm(); renderEtc(); }
   else { renderHalls(); renderSdm(); }
   renderReceipt(); save();
+  const B=(+S.budget||0)*10000, mv=$("miniVs");
+  mv.textContent=!B?"":TOTAL>B?`예산 +${man(TOTAL-B)}만`:`여유 ${man(B-TOTAL)}만`; mv.className="mvs "+(TOTAL>B?"over":"ok");
 }
 $("n").onchange=e=>{const v=+e.target.value; if(v>0){S.n=v; render();}};
 $("budget").onchange=e=>{S.budget=+e.target.value||0; render(false);};
@@ -1040,6 +1081,7 @@ $("tabFav").onclick=()=>{ showView("fav"); window.scrollTo({top:0}); };
 $("rfav").onclick=()=>saveScen();
 $("addEtc").onclick=()=>{S.etc.push({k:"c"+Date.now(),n:"새 항목",s:"",v:0,on:true,custom:true}); render();};
 render();
+if("IntersectionObserver" in window) new IntersectionObserver(es=>es.forEach(e=>document.querySelector(".mini").classList.toggle("off",e.isIntersecting)),{threshold:.25}).observe($("receipt"));
 favInit();
 </script>
 </body>
