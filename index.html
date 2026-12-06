@@ -56,6 +56,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 .halls .hrow:has(input:checked){background:var(--chip)}
 .halls .hmain{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;padding:9px 12px 4px;cursor:pointer}
 .halls details{padding:0 12px 8px 42px}
+.halls .hlinks{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 12px 2px 42px;font-size:12.5px}
+.halls .hlinks a{color:var(--ink);text-underline-offset:3px}
+.halls .hlinks a:hover{color:var(--ok)}
 .halls summary{cursor:pointer;font-size:12.5px;color:var(--muted);width:max-content;padding:2px 0}
 .halls summary:hover{color:var(--ink)}
 .halls details[open] summary{color:var(--ink);font-weight:600}
@@ -139,7 +142,7 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted);max-width:80ch}
 
   <section class="step" aria-labelledby="s2">
     <h2 id="s2">웨딩홀</h2>
-    <p class="lead">하객 수가 들어가는 홀만 보여요. 금액 = MAX(하객 수, 최소 보증) × 1인 식대 + 대관·연출·꽃. 홀마다 '식대·대관료 상세'를 누르면 최저·최고 식대와 비용 항목이 펼쳐져요. 음주류는 대부분 당일 소모량 정산이라 따로 적어주세요.</p>
+    <p class="lead">하객 수가 들어가는 홀만 보여요. 금액 = MAX(하객 수, 최소 보증) × 1인 식대 + 대관·연출·꽃. 홀마다 '식대·대관료 상세'를 누르면 최저·최고 식대와 비용 항목이 펼쳐지고, '홀 사진 보기'를 누르면 새 탭에서 실제 웨딩 사진을 볼 수 있어요. 음주류는 대부분 당일 소모량 정산이라 따로 적어주세요.</p>
     <div class="row">
       <div class="ctl"><span>등급</span><div class="seg" id="grade"></div></div>
       <div class="ctl"><span>지역</span><div class="seg" id="region"></div></div>
@@ -285,6 +288,7 @@ function renderHalls(){
     return `<div class="hrow"><label class="hmain"><input type="radio" name="hall" value="${i}" ${S.hall===i?"checked":""}>
       <span><span class="h">${esc(h.h)}</span> <span class="s">${esc(h.hall)}</span><br>${b.join("")}</span>
       <span class="v">${c.t!=null?man(c.t)+"만":"식대 문의"}<small>${c.pay}명 · ${S.feeMode} 식대</small></span></label>
+      <div class="hlinks"><a href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(h.h+' '+h.hall+' 웨딩')}" target="_blank" rel="noopener">홀 사진 보기(네이버 이미지)</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(h.h+' '+h.hall+' wedding')}" target="_blank" rel="noopener">구글 이미지</a><a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(h.h.replace(/\(.*?\)/g,'').replace(/\s/g,'')+'웨딩')}" target="_blank" rel="noopener">인스타그램 후기</a></div>
       <details data-i="${i}" ${OPEN.has(i)?"open":""}><summary>식대·대관료 상세</summary>
         <table class="cost"><thead><tr><th></th><td style="color:var(--muted)">최저 식대 기준</td><td style="color:var(--muted)">최고 식대 기준</td></tr></thead><tbody>
           <tr><th>1인 식대</th>${w(h.fmin)}${w(h.fmax)}</tr>
